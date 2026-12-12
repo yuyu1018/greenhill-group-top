@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="和歌山・御坊、美浜で選べる4つの宿泊施設。旅の目的に合わせてグリーンヒルホテルグループのホテルをお選びいただけます。">
+  <title>グリーンヒルホテルグループ｜御坊・美浜のホテル</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Hide animated elements before first paint; script.js removes this if the libraries fail to load.
+    (function (d) {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      d.classList.add('is-anim');
+      setTimeout(function () { if (!d.classList.contains('is-ready')) d.classList.remove('is-anim'); }, 4000);
+    })(document.documentElement);
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-train" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 10h14M9 18l-3 3m9-3 3 3"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="m4 10 2-5h12l2 5m-16 0h16l1 3v5H3v-5l1-3Zm1 8v2m14-2v2"/></symbol>
+    <symbol id="i-parking" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M10 17V7h3.2a3 3 0 0 1 0 6H10"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-cup" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Zm13 1h1.5a2.5 2.5 0 0 1 0 5H16.5M8 3.5v2.5m4-2.5v2.5"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.6 16a5 5 0 0 1 6.8 0"/><circle cx="12" cy="19.2" r=".9"/></symbol>
+    <symbol id="i-laundry" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 7h16"/><circle cx="12" cy="14" r="4"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4m8-4v4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 10h8M8 13h5"/></symbol>
+    <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 19V6m18 13v-7a2 2 0 0 0-2-2h-7v6m-9 0h18"/><circle cx="7.5" cy="12.5" r="2"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <header class="header" data-header>
+    <a class="header__logo" href="#top"><img src="assets/logo.png" width="1756" height="394" alt="Hotel Green Hill"></a>
+    <nav class="header__nav" id="gnav" aria-label="メインメニュー">
+      <a href="#about"><small>About</small>グループについて</a>
+      <div class="hnav__drop">
+        <a href="#hotels" aria-haspopup="true"><small>Hotels</small>ホテル一覧<svg class="icon hnav__caret" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></a>
+        <div class="hnav__menu">
+          <ul>
+            <li><a href="https://hotel-greenhill.jp/gobo-station/"><small>01 — Gobo Station</small>グリーンヒルホテル御坊駅前<svg class="icon"><use href="#i-right"/></svg></a></li>
+            <li><a href="https://hotel-greenhill.jp/mihama/"><small>02 — Mihama</small>グリーンヒルホテル美浜<svg class="icon"><use href="#i-right"/></svg></a></li>
+            <li><a href="https://hotel-greenhill.jp/annex/"><small>03 — Annex</small>グリーンヒルホテルアネックス<svg class="icon"><use href="#i-right"/></svg></a></li>
+            <li><a href="https://hotel-greenhill.jp/guesthousemihama/"><small>04 — Gardens Mihama</small>ゲストハウスガーデンズ美浜<svg class="icon"><use href="#i-right"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+      <a href="#stay"><small>Stay</small>館内施設</a>
+      <a href="#local"><small>Local</small>周辺観光</a>
+      <a href="#access"><small>Access</small>アクセス</a>
+      <a href="#faq"><small>FAQ</small>よくある質問</a>
+    </nav>
+    <button class="pill pill--dark header__reserve" type="button" data-reserve-open>空室検索・予約</button>
+    <button class="header__menu" type="button" data-menu aria-controls="gnav" aria-expanded="false" aria-label="メニューを開く"><i></i><i></i></button>
+  </header>
+
+  <main id="main">
+    <svg class="thread" aria-hidden="true" data-thread><path/><circle r="3.5"/></svg>
+
+    <!-- Hero: full photo that shrinks into the About frame on scroll -->
+    <section class="hero" id="top" data-hero>
+      <h1 class="sr-only">和歌山・御坊、美浜のグリーンヒルホテルグループ</h1>
+      <div class="hero__stage">
+        <figure class="hero__photo" data-hero-photo>
+          <div class="hero__zoom"><img src="assets/img/hero-room.jpg" alt="" fetchpriority="high"></div>
+        </figure>
+
+        <div class="hero__fg" data-hero-fg>
+          <p class="catch hero__title" aria-hidden="true">
+            <span class="catch__row"><span class="ln"><span>Green Hill</span></span></span>
+            <span class="catch__row catch__row--2"><span class="ln"><span>Hotel Group</span></span></span>
+          </p>
+
+          <form class="search" data-search data-hero-item aria-label="空室検索">
+            <label class="search__field search__field--hotel">
+              <span>宿泊施設</span>
+              <select name="hotel" required>
+                <option value="https://g-gobostation.rwiths.net/r-withs/tfi0010a.do">グリーンヒルホテル御坊駅前</option>
+                <option value="https://g-mihama.rwiths.net/r-withs/tfi0010a.do">グリーンヒルホテル美浜</option>
+                <option value="https://greenhill-gobo.rwiths.net/r-withs/tfi0010a.do">グリーンヒルホテルアネックス</option>
+                <option value="https://guesthousemihama.rwiths.net/r-withs/tfs0010a.do">ゲストハウスガーデンズ美浜</option>
+              </select>
+            </label>
+            <label class="search__field">
+              <span>チェックイン</span>
+              <input type="date" name="checkin" data-checkin>
+            </label>
+            <label class="search__field">
+              <span>泊数</span>
+              <select name="nights"><option value="1">1泊</option><option value="2">2泊</option><option value="3">3泊</option><option value="4">4泊</option><option value="5">5泊</option><option value="6">6泊</option><option value="7">7泊</option></select>
+            </label>
+            <label class="search__field">
+              <span>大人</span>
+              <select name="adults"><option value="1">1名</option><option value="2" selected>2名</option><option value="3">3名</option><option value="4">4名</option><option value="5">5名</option><option value="6">6名</option></select>
+            </label>
+            <label class="search__field">
+              <span>部屋数</span>
+              <select name="rooms"><option value="1">1室</option><option value="2">2室</option><option value="3">3室</option><option value="4">4室</option><option value="5">5室</option></select>
+            </label>
+            <button class="search__submit" type="submit">空室を検索<svg class="icon"><use href="#i-right"/></svg></button>
+          </form>
+
+          <span class="hero__scroll" data-hero-item aria-hidden="true"><span>Scroll</span><i></i></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Intro: a day in fragments -->
+    <section class="intro" id="about" aria-labelledby="about-title">
+      <div class="intro__lead">
+        <div class="intro__frame" data-frame><img src="assets/img/hero-room.jpg" alt="" loading="lazy"></div>
+        <p class="catch intro__catch">
+          <span class="catch__row"><span class="ln" data-line><span>From the station</span></span><span class="station" data-dot><i class="tp tp--sp" data-r="m" style="--x:50%;--y:50%"></i><i class="tp" data-r="m" style="--x:50%;--y:50%"></i><em>JR Gobo Sta.</em></span></span>
+          <span class="catch__row catch__row--2"><span class="ln" data-line><span>to the sea.</span></span></span>
+        </p>
+        <p class="intro__catch-ja" data-reveal>駅前から、海辺まで。</p>
+        <i class="tp" data-r="hv" style="--x:89vw;--y:100%"></i>
+      </div>
+
+      <div class="intro__body">
+      <div class="intro__text" data-reveal>
+        <h2 class="intro__title" id="about-title">旅の目的に、<br>ちょうどいい宿を。</h2>
+        <p>仕事で訪れる日も、気ままに旅を楽しむ日も、家族や仲間と過ごす休日も。和歌山・御坊と美浜に広がる4つの宿から、それぞれの旅に合った滞在をお選びいただけます。グリーンヒルホテルグループは、このまちを訪れる皆さまをお迎えします。</p>
+      </div>
+
+      <div class="blk intro__blk intro__blk--1" data-speed="30"></div>
+
+      <figure class="frag frag--coffee" data-speed="-50">
+        <i class="tp tp--sp" data-r="hv" data-gx="r" style="--y:35%"></i><i class="tp tp--sp" data-r="vh" data-gx="l" style="--y:35%"></i>
+        <div class="ph" data-mask><img src="assets/img/coffee.jpg" alt="駅前のカフェのコーヒー" loading="lazy"></div>
+        <figcaption><b>Business</b>出張先でも、快適なひとときを。</figcaption>
+      </figure>
+      <figure class="frag frag--town" data-speed="20">
+        <div class="ph" data-mask><img src="assets/img/guide-town.jpg" alt="御坊の街並み" loading="lazy"></div>
+        <figcaption><b>Sightseeing</b>まちを巡り、地域の魅力に出会う。</figcaption>
+      </figure>
+      <figure class="frag frag--work" data-speed="-30">
+        <div class="ph" data-mask><img src="assets/img/annex-single.jpg" alt="シングルルーム" loading="lazy"></div>
+        <figcaption><b>Long Stay</b>長期の滞在にも、気兼ねなく。</figcaption>
+      </figure>
+      <figure class="frag frag--food" data-speed="25">
+        <i class="tp tp--sp" data-r="vh" data-gx="l" style="--y:45%"></i><i class="tp tp--sp" data-r="vh" data-gx="r" style="--y:45%"></i>
+        <div class="ph" data-mask><img src="assets/img/mihama-japanese-room.jpg" alt="和室" loading="lazy"></div>
+        <figcaption><b>Japanese Style</b>畳の上で、足をのばして。</figcaption>
+      </figure>
+
+      <i class="tp" data-r="vh" style="--x:66vw;--y:31vw"></i>
+      <i class="tp" data-r="vh" style="--x:40vw;--y:54vw"></i>
+      <i class="tp" data-r="vh" style="--x:92vw;--y:67vw"></i>
+      </div>
+    </section>
+
+    <!-- Hotels -->
+    <section class="hotels" id="hotels" aria-labelledby="hotels-title">
+      <div class="hotels__head">
+        <i class="tp tp--sp" data-r="vh" data-gx="r" style="--y:-7vw"></i><i class="tp tp--sp" data-r="vh" data-gx="l" style="--y:-7vw"></i>
+        <p class="sec-ja" data-reveal>ホテル一覧<i class="tp tp--sp tp--dot" data-r="vh" style="--x:calc(var(--pad) / -2);--y:50%"></i></p>
+        <h2 class="display" id="hotels-title"><span class="display__word">Hotels<i class="tp" data-r="vh" style="--x:calc(100% + 2.4vw);--y:56%"></i></span></h2>
+        <p data-reveal>それぞれに異なる魅力を持つ、4つの宿泊施設。<br>立地や設備、滞在スタイルに合わせてお選びいただけます。</p>
+      </div>
+
+      <div class="htabs" role="tablist" aria-label="ホテルを選ぶ" data-reveal>
+        <button class="htab is-active" type="button" role="tab" id="tab-station" aria-controls="hp-station" aria-selected="true">
+          <span class="htab__en">01 — Gobo Station</span><span class="htab__ja">グリーンヒルホテル御坊駅前</span><span class="htab__arrow"><svg class="icon"><use href="#i-right"/></svg></span>
+        </button>
+        <button class="htab" type="button" role="tab" id="tab-mihama" aria-controls="hp-mihama" aria-selected="false" tabindex="-1">
+          <span class="htab__en">02 — Mihama</span><span class="htab__ja">グリーンヒルホテル美浜</span><span class="htab__arrow"><svg class="icon"><use href="#i-right"/></svg></span>
+        </button>
+        <button class="htab" type="button" role="tab" id="tab-annex" aria-controls="hp-annex" aria-selected="false" tabindex="-1">
+          <span class="htab__en">03 — Annex</span><span class="htab__ja">グリーンヒルホテルアネックス</span><span class="htab__arrow"><svg class="icon"><use href="#i-right"/></svg></span>
+        </button>
+        <button class="htab" type="button" role="tab" id="tab-gardens" aria-controls="hp-gardens" aria-selected="false" tabindex="-1">
+          <span class="htab__en">04 — Gardens Mihama</span><span class="htab__ja">ゲストハウスガーデンズ美浜</span><span class="htab__arrow"><svg class="icon"><use href="#i-right"/></svg></span>
+        </button>
+      </div>
+
+      <div class="hpanel" data-hpanel>
+        <article class="hp is-active" id="hp-station" role="tabpanel" aria-labelledby="tab-station">
+          <div class="hp__info">
+            <p class="hp__index" data-hp>01<span>/ 04</span></p>
+            <h3 class="hp__name" data-hp><span>Gobo Station</span>グリーンヒルホテル御坊駅前</h3>
+            <ul class="hp__amen" data-hp aria-label="設備・サービス">
+              <li title="朝食：ワンコイン朝食"><svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg><span>朝食</span></li>
+              <li title="駐車場：無料 約16台"><svg class="icon" aria-hidden="true"><use href="#i-parking"/></svg><span>駐車場</span></li>
+              <li title="Wi-Fi：全室完備"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg><span>Wi-Fi</span></li>
+              <li title="コインランドリー：24時間"><svg class="icon" aria-hidden="true"><use href="#i-laundry"/></svg><span>ランドリー</span></li>
+              <li title="長期滞在：対応"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><span>長期滞在</span></li>
+            </ul>
+            <ul class="hp__meta" data-hp>
+              <li><svg class="icon"><use href="#i-train"/></svg>JR御坊駅 徒歩1分</li>
+              <li><svg class="icon"><use href="#i-car"/></svg>御坊ICから車で5分</li>
+            </ul>
+            <div class="hp__actions" data-hp>
+              <a class="pill pill--light" href="https://g-gobostation.rwiths.net/r-withs/tfi0010a.do" target="_blank" rel="noopener">空室検索・予約<svg class="icon"><use href="#i-ext"/></svg></a>
+              <a class="pill pill--ghost" href="https://hotel-greenhill.jp/gobo-station/">詳しく見る</a>
+            </div>
+          </div>
+          <div class="hp__media" data-gallery>
+            <div class="hp__stage">
+              <img class="is-on" src="assets/img/station-room.jpg" alt="御坊駅前の客室" loading="lazy">
+              <img src="assets/img/station-japanese.jpg" alt="御坊駅前の和室" loading="lazy">
+              <img src="assets/img/station-exterior.jpg" alt="御坊駅前の外観" loading="lazy">
+            </div>
+            <div class="hp__thumbs">
+              <button type="button" class="is-on" aria-label="客室の写真"><img src="assets/img/station-room.jpg" alt="" loading="lazy"></button>
+              <button type="button" aria-label="和室の写真"><img src="assets/img/station-japanese.jpg" alt="" loading="lazy"></button>
+              <button type="button" aria-label="外観の写真"><img src="assets/img/station-exterior.jpg" alt="" loading="lazy"></button>
+            </div>
+          </div>
+          <div class="hp__desc">
+            <p class="hp__lead" data-hp>駅から徒歩1分、<br>移動に便利な滞在を。</p>
+            <p data-hp>JR御坊駅のすぐそばに位置するビジネスホテル。電車でのアクセスが良く、出張や一人旅に便利な立地です。館内にはカフェも併設しています。</p>
+            <dl class="hp__feat" data-hp>
+              <div><dt>&amp; Cafe</dt><dd>1階にカフェを併設。出発前の一杯を。</dd></div>
+              <div><dt>&amp; Tatami</dt><dd>足をのばしてくつろげる和室もご用意。</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="hp" id="hp-mihama" role="tabpanel" aria-labelledby="tab-mihama" inert>
+          <div class="hp__info">
+            <p class="hp__index" data-hp>02<span>/ 04</span></p>
+            <h3 class="hp__name" data-hp><span>Mihama</span>グリーンヒルホテル美浜</h3>
+            <ul class="hp__amen" data-hp aria-label="設備・サービス">
+              <li title="朝食：ワンコイン朝食"><svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg><span>朝食</span></li>
+              <li title="駐車場：無料 約20台"><svg class="icon" aria-hidden="true"><use href="#i-parking"/></svg><span>駐車場</span></li>
+              <li title="Wi-Fi：全室完備"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg><span>Wi-Fi</span></li>
+              <li title="コインランドリー：24時間"><svg class="icon" aria-hidden="true"><use href="#i-laundry"/></svg><span>ランドリー</span></li>
+              <li title="長期滞在：対応"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><span>長期滞在</span></li>
+            </ul>
+            <ul class="hp__meta" data-hp>
+              <li><svg class="icon"><use href="#i-car"/></svg>JR御坊駅から車で2分</li>
+              <li><svg class="icon"><use href="#i-car"/></svg>御坊ICから車で10分</li>
+            </ul>
+            <div class="hp__actions" data-hp>
+              <a class="pill pill--light" href="https://g-mihama.rwiths.net/r-withs/tfi0010a.do" target="_blank" rel="noopener">空室検索・予約<svg class="icon"><use href="#i-ext"/></svg></a>
+              <a class="pill pill--ghost" href="https://hotel-greenhill.jp/mihama/">詳しく見る</a>
+            </div>
+          </div>
+          <div class="hp__media" data-gallery>
+            <div class="hp__stage">
+              <img class="is-on" src="assets/img/mihama-room.jpg" alt="美浜のツインルーム" loading="lazy">
+              <img src="assets/img/mihama-japanese-room.jpg" alt="美浜の和室" loading="lazy">
+              <img src="assets/img/mihama-exterior.jpg" alt="美浜の外観" loading="lazy">
+            </div>
+            <div class="hp__thumbs">
+              <button type="button" class="is-on" aria-label="ツインルームの写真"><img src="assets/img/mihama-room.jpg" alt="" loading="lazy"></button>
+              <button type="button" aria-label="和室の写真"><img src="assets/img/mihama-japanese-room.jpg" alt="" loading="lazy"></button>
+              <button type="button" aria-label="外観の写真"><img src="assets/img/mihama-exterior.jpg" alt="" loading="lazy"></button>
+            </div>
+          </div>
+          <div class="hp__desc">
+            <p class="hp__lead" data-hp>選べる客室、<br>食事にも便利な立地。</p>
+            <p data-hp>シングル・ツイン・ダブル・和室など、多彩な客室をご用意しています。周辺には飲食店も多く、ビジネスから観光まで幅広くご利用いただけます。</p>
+            <dl class="hp__feat" data-hp>
+              <div><dt>&amp; Rooms</dt><dd>シングルから和室まで、旅の人数に合わせて。</dd></div>
+              <div><dt>&amp; Dining</dt><dd>周辺には飲食店が多く、夕食の選択肢も豊富。</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="hp" id="hp-annex" role="tabpanel" aria-labelledby="tab-annex" inert>
+          <div class="hp__info">
+            <p class="hp__index" data-hp>03<span>/ 04</span></p>
+            <h3 class="hp__name" data-hp><span>Annex</span>グリーンヒルホテルアネックス</h3>
+            <ul class="hp__amen" data-hp aria-label="設備・サービス">
+              <li class="is-off" title="朝食：なし"><svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg><span>朝食なし</span></li>
+              <li title="駐車場：無料 16台"><svg class="icon" aria-hidden="true"><use href="#i-parking"/></svg><span>駐車場</span></li>
+              <li title="Wi-Fi：全室完備"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg><span>Wi-Fi</span></li>
+              <li title="コインランドリー：24時間"><svg class="icon" aria-hidden="true"><use href="#i-laundry"/></svg><span>ランドリー</span></li>
+              <li title="長期滞在：連泊プランあり"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><span>長期滞在</span></li>
+            </ul>
+            <ul class="hp__meta" data-hp>
+              <li><svg class="icon"><use href="#i-train"/></svg>JR御坊駅 徒歩7分</li>
+              <li><svg class="icon"><use href="#i-car"/></svg>御坊ICから車で8分</li>
+            </ul>
+            <div class="hp__actions" data-hp>
+              <a class="pill pill--light" href="https://greenhill-gobo.rwiths.net/r-withs/tfi0010a.do" target="_blank" rel="noopener">空室検索・予約<svg class="icon"><use href="#i-ext"/></svg></a>
+              <a class="pill pill--ghost" href="https://hotel-greenhill.jp/annex/">詳しく見る</a>
+            </div>
+          </div>
+          <div class="hp__media" data-gallery>
+            <div class="hp__stage">
+              <img class="is-on" src="assets/img/annex-room.jpg" alt="アネックスの客室" loading="lazy">
+              <img src="assets/img/annex-single.jpg" alt="アネックスのシングルルーム" loading="lazy">
+              <img src="assets/img/annex-exterior.jpg" alt="アネックスの外観" loading="lazy">
+            </div>
+            <div class="hp__thumbs">
+              <button type="button" class="is-on" aria-label="客室の写真"><img src="assets/img/annex-room.jpg" alt="" loading="lazy"></button>
+              <button type="button" aria-label="シングルルームの写真"><img src="assets/img/annex-single.jpg" alt="" loading="lazy"></button>
+              <button type="button" aria-label="外観の写真"><img src="assets/img/annex-exterior.jpg" alt="" loading="lazy"></button>
+            </div>
+          </div>
+          <div class="hp__desc">
+            <p class="hp__lead" data-hp>連泊や長期滞在にも、<br>気軽に利用できる宿。</p>
+            <p data-hp>必要な設備を備えた、リーズナブルなビジネスホテル。JR御坊駅から徒歩7分の立地で、出張や長期のお仕事にもご利用いただけます。</p>
+            <dl class="hp__feat" data-hp>
+              <div><dt>&amp; Long Stay</dt><dd>連泊や長期の出張にも、無理のない価格で。</dd></div>
+              <div><dt>&amp; Walkable</dt><dd>御坊駅まで徒歩7分。まちなかへも身軽に。</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="hp" id="hp-gardens" role="tabpanel" aria-labelledby="tab-gardens" inert>
+          <div class="hp__info">
+            <p class="hp__index" data-hp>04<span>/ 04</span></p>
+            <h3 class="hp__name" data-hp><span>Gardens Mihama</span>ゲストハウスガーデンズ美浜</h3>
+            <ul class="hp__amen" data-hp aria-label="設備・サービス">
+              <li title="朝食：美浜で提供"><svg class="icon" aria-hidden="true"><use href="#i-cup"/></svg><span>朝食</span></li>
+              <li title="駐車場：1台（縦列で2台）"><svg class="icon" aria-hidden="true"><use href="#i-parking"/></svg><span>駐車場</span></li>
+              <li title="Wi-Fi：全室完備"><svg class="icon" aria-hidden="true"><use href="#i-wifi"/></svg><span>Wi-Fi</span></li>
+              <li title="洗濯機：館内に設置"><svg class="icon" aria-hidden="true"><use href="#i-laundry"/></svg><span>洗濯機</span></li>
+              <li title="長期滞在：キッチン付き"><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><span>長期滞在</span></li>
+            </ul>
+            <ul class="hp__meta" data-hp>
+              <li><svg class="icon"><use href="#i-car"/></svg>JR御坊駅から車で8分</li>
+              <li><svg class="icon"><use href="#i-car"/></svg>御坊ICから車で14分</li>
+            </ul>
+            <div class="hp__actions" data-hp>
+              <a class="pill pill--light" href="https://guesthousemihama.rwiths.net/r-withs/tfs0010a.do" target="_blank" rel="noopener">空室検索・予約<svg class="icon"><use href="#i-ext"/></svg></a>
+              <a class="pill pill--ghost" href="https://hotel-greenhill.jp/guesthousemihama/">詳しく見る</a>
+            </div>
+          </div>
+          <div class="hp__media" data-gallery>
+            <div class="hp__stage">
+              <img class="is-on" src="assets/img/gardens-group-living.jpg" alt="ガーデンズ美浜のリビング" loading="lazy">
+              <img src="assets/img/gardens-bedroom.jpg" alt="ガーデンズ美浜の寝室" loading="lazy">
+              <img src="assets/img/guesthouse-exterior.jpg" alt="ガーデンズ美浜の外観" loading="lazy">
+            </div>
+            <div class="hp__thumbs">
+              <button type="button" class="is-on" aria-label="リビングの写真"><img src="assets/img/gardens-group-living.jpg" alt="" loading="lazy"></button>
+              <button type="button" aria-label="寝室の写真"><img src="assets/img/gardens-bedroom.jpg" alt="" loading="lazy"></button>
+              <button type="button" aria-label="外観の写真"><img src="assets/img/guesthouse-exterior.jpg" alt="" loading="lazy"></button>
+            </div>
+          </div>
+          <div class="hp__desc">
+            <p class="hp__lead" data-hp>家族や仲間と、<br>暮らすように泊まる。</p>
+            <p data-hp>キッチンと広いリビングを備え、一棟貸しにも対応するゲストハウス。ご家族やご友人と、気兼ねなく自由な時間をお過ごしいただけます。</p>
+            <dl class="hp__feat" data-hp>
+              <div><dt>&amp; Kitchen</dt><dd>地元の食材で、みんなで食卓を囲む。</dd></div>
+              <div><dt>&amp; Whole House</dt><dd>一棟貸しで、気兼ねなく過ごせる。</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Stay -->
+    <section class="stay" id="stay" aria-labelledby="stay-title">
+      <i class="tp" data-r="m" style="--x:94vw;--y:0"></i>
+      <div class="stay__head">
+        <p class="sec-ja" data-reveal>館内施設<i class="tp tp--sp tp--dot" data-r="m" style="--x:calc(var(--pad) / -2);--y:50%"></i></p>
+        <h2 class="display" id="stay-title" data-reveal>Stay</h2>
+        <p data-reveal>カフェでひと息ついたり、家族や仲間と食卓を囲んだり。<br>それぞれの宿ならではの空間をご紹介します。</p>
+      </div>
+
+      <div class="srow srow--cafe">
+        <div class="blk srow__blk" data-speed="30"></div>
+        <figure class="ph srow__main" data-mask><img src="assets/img/station-cafe-seating.jpg" alt="御坊駅前1階のカフェ" loading="lazy"></figure>
+        <figure class="ph srow__inset" data-mask data-speed="-40"><img src="assets/img/coffee.jpg" alt="コーヒー" loading="lazy"></figure>
+        <div class="srow__text" data-reveal>
+          <p class="eyebrow">Gobo Station 1F</p>
+          <h3 class="srow__title">Cafe</h3>
+          <p class="srow__lead">出発前に、カフェでひと休み。</p>
+          <p>グリーンヒルホテル御坊駅前の1階に併設されたカフェ。ステンドグラスが彩る落ち着いた空間で、コーヒーを片手にゆっくりとお過ごしいただけます。</p>
+          <a class="text-link" href="https://hotel-greenhill.jp/cafe/">カフェについて<svg class="icon"><use href="#i-right"/></svg></a>
+        </div>
+        <i class="tp" data-r="vh" style="--x:46vw;--y:calc(100% + 4vw)"></i>
+      </div>
+
+      <div class="srow srow--living">
+        <div class="blk srow__blk" data-speed="30"></div>
+        <figure class="ph srow__main" data-mask><img src="assets/img/living-room.jpg" alt="ガーデンズ美浜のリビング" loading="lazy"></figure>
+        <figure class="ph srow__inset" data-mask data-speed="-40"><img src="assets/img/gardens-kitchen.jpg" alt="ガーデンズ美浜のキッチン" loading="lazy"></figure>
+        <div class="srow__text" data-reveal>
+          <p class="eyebrow">Gardens Mihama</p>
+          <h3 class="srow__title">Living &amp; Kitchen</h3>
+          <p class="srow__lead">旅先でも、いつもの暮らしのように。</p>
+          <p>広々としたリビングと、自由に使えるキッチン。地元の食材で料理をしたり、仲間とテーブルを囲んだり。ガーデンズ美浜ならではの、自由な滞在をお楽しみいただけます。</p>
+          <a class="text-link" href="https://hotel-greenhill.jp/guesthousemihama/">ガーデンズ美浜について<svg class="icon"><use href="#i-right"/></svg></a>
+        </div>
+        <i class="tp" data-r="vh" style="--x:4vw;--y:calc(100% + 5vw)"></i>
+      </div>
+    </section>
+
+    <!-- Local -->
+    <section class="local" id="local" aria-labelledby="local-title">
+      <div class="local__frame" data-horizon>
+        <img src="assets/img/local-sea.jpg" alt="夕暮れの海と浜辺" loading="lazy">
+        <span class="local__horizon" data-horizon-line></span>
+        <span class="local__coast" data-horizon-label>Mihama Coast</span>
+        <div class="local__title">
+          <p class="sec-ja">周辺観光</p>
+          <h2 class="display" id="local-title">Local</h2>
+          <p class="local__catch">このまちで、出会う風景。</p>
+        </div>
+        <i class="tp" data-r="vh" style="--x:4vw;--y:55.4%"></i>
+        <i class="tp tp--sp" data-r="vh" style="--x:calc(var(--pad) / 2);--y:55.4%"></i>
+      </div>
+
+      <div class="local__intro">
+        <h3 class="local__heading" data-reveal>Local Guide</h3>
+        <p data-reveal>おすすめの飲食店や観光スポット、モデルコースなど、御坊・日高での滞在に役立つ情報をご紹介します。</p>
+      </div>
+
+      <ul class="local__list">
+        <li>
+          <a class="lcard" href="https://hotel-greenhill.jp/articles/%e5%be%a1%e5%9d%8a%e3%83%bb%e6%97%a5%e9%ab%98%e3%81%ae%e5%a4%9c%e3%81%94%e3%81%af%e3%82%93%e3%81%ab%e3%81%8a%e3%81%99%e3%81%99%e3%82%81%e3%81%ae%e5%b1%85%e9%85%92%e5%b1%8b%e3%83%bb%e6%b5%b7%e9%ae%ae/">
+            <figure class="ph lcard__ph" data-mask><img src="assets/img/guide-food.jpg" alt="居酒屋の料理" loading="lazy"></figure>
+            <div class="lcard__body" data-reveal>
+              <p class="lcard__meta"><span>Gourmet</span><time datetime="2026-12-03">2026.12.03</time></p>
+              <h3 class="lcard__title"><span>御坊・日高の夜ごはんにおすすめの居酒屋・海鮮料理店5選</span></h3>
+              <p class="lcard__text">旅の夜は、地元の味を。御坊・日高で夜ごはんにおすすめの居酒屋や海鮮料理店をご紹介します。</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="lcard" href="https://hotel-greenhill.jp/articles/%e5%be%a1%e5%9d%8a%e3%83%bb%e6%97%a5%e9%ab%98%e3%81%ae1%e6%b3%8a2%e6%97%a5%e8%a6%b3%e5%85%89%e3%83%a2%e3%83%87%e3%83%ab%e3%82%b3%e3%83%bc%e3%82%b9%ef%bd%9c%e7%99%bd%e5%b4%8e%e6%b5%b7%e6%b4%8b%e5%85%ac/">
+            <figure class="ph lcard__ph" data-mask><img src="assets/img/guide-coast.jpg" alt="海と松林" loading="lazy"></figure>
+            <div class="lcard__body" data-reveal>
+              <p class="lcard__meta"><span>Model Course</span><time datetime="2026-10-21">2026.10.21</time></p>
+              <h3 class="lcard__title"><span>御坊・日高の1泊2日観光モデルコース｜白崎海洋公園・道成寺・地元グルメをめぐる旅</span></h3>
+              <p class="lcard__text">白崎海洋公園の絶景から道成寺、地元グルメまで。御坊・日高を1泊2日でめぐるモデルコースです。</p>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a class="lcard" href="https://hotel-greenhill.jp/articles/%e6%ad%b4%e5%8f%b2%e3%81%a8%e3%83%ac%e3%83%88%e3%83%ad%e3%81%ab%e5%87%ba%e4%bc%9a%e3%81%86%e2%99%aa%e3%80%80%e3%80%80%e3%80%80%e3%80%80%e3%80%80%e3%80%80%e3%80%80%e3%80%80%e3%80%80%e3%80%80%e3%80%80/">
+            <figure class="ph lcard__ph" data-mask><img src="assets/img/guide-town.jpg" alt="御坊のまちなみ" loading="lazy"></figure>
+            <div class="lcard__body" data-reveal>
+              <p class="lcard__meta"><span>Town Walk</span><time datetime="2026-08-27">2026.08.27</time></p>
+              <h3 class="lcard__title"><span>歴史とレトロに出会う♪御坊・寺内町と紀州鉄道をめぐる町歩き</span></h3>
+              <p class="lcard__text">寺内町の古い町並みと、ローカル線・紀州鉄道。御坊の歴史とレトロな風景をめぐる町歩きをご紹介します。</p>
+            </div>
+          </a>
+        </li>
+      </ul>
+
+      <div class="local__more" data-reveal>
+        <a class="pill pill--line" href="https://hotel-greenhill.jp/articles">記事一覧を見る<svg class="icon"><use href="#i-right"/></svg></a>
+      </div>
+    </section>
+
+    <!-- News -->
+    <section class="news" id="news" aria-labelledby="news-title">
+      <div class="news__side">
+        <p class="sec-ja" data-reveal>お知らせ</p>
+        <h2 class="display display--md" id="news-title" data-reveal>News</h2>
+      </div>
+      <ul class="news__list">
+        <li><a class="news__row" href="https://hotel-greenhill.jp/news/%e3%82%b0%e3%83%aa%e3%83%bc%e3%83%b3%e3%83%92%e3%83%ab%e3%83%9b%e3%83%86%e3%83%ab%e3%82%b0%e3%83%ab%e3%83%bc%e3%83%97%e5%85%ac%e5%bc%8ftiktok%e3%82%92%e9%96%8b%e8%a8%ad%e3%81%97%e3%81%be%e3%81%97/"><time datetime="2026-10-06">2026.10.06</time><span class="tag">お知らせ</span><span class="news__title">グリーンヒルホテルグループ公式TikTokを開設しました</span><svg class="icon"><use href="#i-right"/></svg></a></li>
+        <li><a class="news__row" href="https://hotel-greenhill.jp/news/%ef%bc%97%e6%9c%88%e3%80%91%e3%81%84%e3%81%9f%e3%81%a0%e3%81%84%e3%81%9f%e5%8f%a3%e3%82%b3%e3%83%9f%e3%80%90%e3%82%b0%e3%83%aa%e3%83%bc%e3%83%b3%e3%83%92%e3%83%ab%e7%be%8e%e6%b5%9c_%e5%be%a1%e5%9d%8a/"><time datetime="2026-09-07">2026.09.07</time><span class="tag">口コミ</span><span class="news__title">【8月】いただいた口コミ【グリーンヒル美浜】</span><svg class="icon"><use href="#i-right"/></svg></a></li>
+        <li><a class="news__row" href="https://hotel-greenhill.jp/news/%e3%80%908%e6%9c%88%e3%80%91%e3%81%84%e3%81%9f%e3%81%a0%e3%81%84%e3%81%9f%e5%8f%a3%e3%82%b3%e3%83%9f%e3%80%80%e3%82%b0%e3%83%aa%e3%83%bc%e3%83%b3%e3%83%92%e3%83%ab%e5%be%a1%e5%9d%8a%e9%a7%85%e5%89%8d_/"><time datetime="2026-09-07">2026.09.07</time><span class="tag">口コミ</span><span class="news__title">【8月】いただいた口コミ【グリーンヒル御坊駅前】</span><svg class="icon"><use href="#i-right"/></svg></a></li>
+      </ul>
+      <a class="text-link news__more" href="https://hotel-greenhill.jp/news" data-reveal>お知らせ一覧を見る<svg class="icon"><use href="#i-right"/></svg></a>
+    </section>
+
+    <!-- Access -->
+    <section class="access" id="access" aria-labelledby="access-title">
+      <div class="access__head">
+        <p class="sec-ja" data-reveal>アクセス</p>
+        <h2 class="display display--md" id="access-title" data-reveal>Access</h2>
+        <p data-reveal>各宿泊施設の所在地や交通アクセス、駐車場についてご案内します。</p>
+      </div>
+      <div class="access__body">
+        <div class="amap ph" data-mask>
+          <div class="amap__map" data-leaflet aria-label="4つの宿泊施設の位置を示した地図"></div>
+          <img class="amap__fallback" src="assets/access-map.jpg" alt="4つの宿泊施設の位置を示した地図" loading="lazy">
+          <button class="amap__all" type="button" data-amap-all>4館をまとめて表示</button>
+        </div>
+        <ol class="alist" data-reveal>
+          <li class="aitem is-active" data-aitem="0">
+            <div class="aitem__head">
+              <h3 class="aitem__name"><button type="button" data-apick="0" aria-expanded="true" aria-controls="adetail-0"><span>01</span>グリーンヒルホテル御坊駅前</button></h3>
+            </div>
+            <div class="aitem__detail" id="adetail-0"><div class="aitem__inner">
+                <p class="aitem__addr">〒644-0012 和歌山県御坊市湯川町小松原366-27</p>
+                <dl class="aitem__spec">
+                  <div><dt>JR御坊駅</dt><dd>徒歩1分</dd></div>
+                  <div><dt>御坊IC</dt><dd>車5分</dd></div>
+                  <div><dt>駐車場</dt><dd>無料 約16台</dd></div>
+                </dl>
+                <p class="aitem__more"><a class="aitem__link" href="https://www.google.com/maps/search/?api=1&amp;query=グリーンヒルホテル御坊駅前%20和歌山県御坊市湯川町小松原366-27" target="_blank" rel="noopener">Google Map<svg class="icon"><use href="#i-ext"/></svg></a></p>
+              </div></div>
+          </li>
+          <li class="aitem" data-aitem="1">
+            <div class="aitem__head">
+              <h3 class="aitem__name"><button type="button" data-apick="1" aria-expanded="false" aria-controls="adetail-1"><span>02</span>グリーンヒルホテル美浜</button></h3>
+            </div>
+            <div class="aitem__detail" id="adetail-1"><div class="aitem__inner">
+                <p class="aitem__addr">〒644-0044 和歌山県日高郡美浜町和田2193</p>
+                <dl class="aitem__spec">
+                  <div><dt>JR御坊駅</dt><dd>車2分</dd></div>
+                  <div><dt>御坊IC</dt><dd>車10分</dd></div>
+                  <div><dt>駐車場</dt><dd>無料 約20台</dd></div>
+                </dl>
+                <p class="aitem__more"><a class="aitem__link" href="https://www.google.com/maps/search/?api=1&amp;query=グリーンヒルホテル美浜%20和歌山県日高郡美浜町和田2193" target="_blank" rel="noopener">Google Map<svg class="icon"><use href="#i-ext"/></svg></a></p>
+              </div></div>
+          </li>
+          <li class="aitem" data-aitem="2">
+            <div class="aitem__head">
+              <h3 class="aitem__name"><button type="button" data-apick="2" aria-expanded="false" aria-controls="adetail-2"><span>03</span>グリーンヒルホテルアネックス</button></h3>
+            </div>
+            <div class="aitem__detail" id="adetail-2"><div class="aitem__inner">
+                <p class="aitem__addr">〒644-0012 和歌山県御坊市湯川町小松原463-1</p>
+                <dl class="aitem__spec">
+                  <div><dt>JR御坊駅</dt><dd>徒歩7分</dd></div>
+                  <div><dt>御坊IC</dt><dd>車8分</dd></div>
+                  <div><dt>駐車場</dt><dd>無料 16台</dd></div>
+                </dl>
+                <p class="aitem__more"><a class="aitem__link" href="https://www.google.com/maps/search/?api=1&amp;query=グリーンヒルホテルアネックス%20和歌山県御坊市湯川町小松原463-1" target="_blank" rel="noopener">Google Map<svg class="icon"><use href="#i-ext"/></svg></a></p>
+              </div></div>
+          </li>
+          <li class="aitem" data-aitem="3">
+            <div class="aitem__head">
+              <h3 class="aitem__name"><button type="button" data-apick="3" aria-expanded="false" aria-controls="adetail-3"><span>04</span>ゲストハウスガーデンズ美浜</button></h3>
+            </div>
+            <div class="aitem__detail" id="adetail-3"><div class="aitem__inner">
+                <p class="aitem__addr">〒644-0044 和歌山県日高郡美浜町和田2807-3</p>
+                <dl class="aitem__spec">
+                  <div><dt>JR御坊駅</dt><dd>車8分</dd></div>
+                  <div><dt>御坊IC</dt><dd>車14分</dd></div>
+                  <div><dt>駐車場</dt><dd>小型車2台</dd></div>
+                </dl>
+                <p class="aitem__more"><a class="aitem__link" href="https://www.google.com/maps/search/?api=1&amp;query=ゲストハウスガーデンズ美浜%20和歌山県日高郡美浜町和田2807-3" target="_blank" rel="noopener">Google Map<svg class="icon"><use href="#i-ext"/></svg></a></p>
+              </div></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="faq__side">
+        <p class="sec-ja" data-reveal>よくあるご質問</p>
+        <h2 class="display display--md" id="faq-title" data-reveal>FAQ</h2>
+      </div>
+      <div class="faq__list" data-reveal>
+        <details>
+          <summary>どのホテルを選べばよいか迷っています。<svg class="icon"><use href="#i-plus"/></svg></summary>
+          <p>電車でお越しの方には御坊駅前、さまざまな客室タイプから選びたい方には美浜、連泊や長期滞在にはアネックス、ご家族やグループでのご宿泊にはガーデンズ美浜がおすすめです。</p>
+        </details>
+        <details>
+          <summary>チェックイン・チェックアウトの時間を教えてください。<svg class="icon"><use href="#i-plus"/></svg></summary>
+          <p>施設によって異なります。各ホテルの詳細ページにてご確認ください。</p>
+        </details>
+        <details>
+          <summary>駐車場はありますか？<svg class="icon"><use href="#i-plus"/></svg></summary>
+          <p>各宿泊施設に駐車場をご用意しています。駐車可能台数や車両の制限については、アクセス欄をご確認ください。</p>
+        </details>
+        <details>
+          <summary>電話での予約はできますか？<svg class="icon"><use href="#i-plus"/></svg></summary>
+          <p>はい、お電話でもご予約を承っております。ご希望の宿泊施設へ直接お問い合わせください。</p>
+        </details>
+        <details>
+          <summary>キッチンが使える施設はありますか？<svg class="icon"><use href="#i-plus"/></svg></summary>
+          <p>ゲストハウスガーデンズ美浜にはキッチンがあり、一棟貸しにも対応しています。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__reserve">
+      <p class="sec-ja" data-reveal>ご予約</p>
+      <h2 class="display footer__title" data-reveal>Reserve</h2>
+      <p class="footer__lead" data-reveal>ご希望の宿泊施設をお選びください。</p>
+      <ul class="footer__hotels">
+        <li class="fbtn" data-reveal><a class="fbtn__main" href="https://g-gobostation.rwiths.net/r-withs/tfi0010a.do" target="_blank" rel="noopener"><span class="fbtn__label">空室検索・予約</span><span class="fbtn__name">グリーンヒルホテル御坊駅前</span><svg class="icon"><use href="#i-ext"/></svg></a><a class="fbtn__tel" href="tel:0738220567" aria-label="グリーンヒルホテル御坊駅前に電話する 0738-22-0567"><svg class="icon"><use href="#i-tel"/></svg>0738-22-0567</a></li>
+        <li class="fbtn" data-reveal><a class="fbtn__main" href="https://g-mihama.rwiths.net/r-withs/tfi0010a.do" target="_blank" rel="noopener"><span class="fbtn__label">空室検索・予約</span><span class="fbtn__name">グリーンヒルホテル美浜</span><svg class="icon"><use href="#i-ext"/></svg></a><a class="fbtn__tel" href="tel:0738235001" aria-label="グリーンヒルホテル美浜に電話する 0738-23-5001"><svg class="icon"><use href="#i-tel"/></svg>0738-23-5001</a></li>
+        <li class="fbtn" data-reveal><a class="fbtn__main" href="https://greenhill-gobo.rwiths.net/r-withs/tfi0010a.do" target="_blank" rel="noopener"><span class="fbtn__label">空室検索・予約</span><span class="fbtn__name">グリーンヒルホテルアネックス</span><svg class="icon"><use href="#i-ext"/></svg></a><a class="fbtn__tel" href="tel:0738249077" aria-label="グリーンヒルホテルアネックスに電話する 0738-24-9077"><svg class="icon"><use href="#i-tel"/></svg>0738-24-9077</a></li>
+        <li class="fbtn" data-reveal><a class="fbtn__main" href="https://guesthousemihama.rwiths.net/r-withs/tfs0010a.do" target="_blank" rel="noopener"><span class="fbtn__label">空室検索・予約</span><span class="fbtn__name">ゲストハウスガーデンズ美浜</span><svg class="icon"><use href="#i-ext"/></svg></a><a class="fbtn__tel" href="tel:0738235001" aria-label="ゲストハウスガーデンズ美浜に電話する 0738-23-5001"><svg class="icon"><use href="#i-tel"/></svg>0738-23-5001</a></li>
+      </ul>
+    </div>
+    <div class="footer__bar">
+      <img class="footer__logo" src="assets/logo.png" width="1756" height="394" alt="Hotel Green Hill">
+      <nav aria-label="フッターメニュー">
+        <a href="https://hotel-greenhill.jp/company">会社概要</a><a href="https://hotel-greenhill.jp/articles">お役立ち情報</a><a href="https://hotel-greenhill.jp/news">お知らせ</a><a href="https://hotel-greenhill.jp/company/recruit">採用情報</a><a href="https://hotel-greenhill.jp/mihama/contact/">お問い合わせ</a>
+      </nav>
+      <p class="footer__note">一部の写真はAI生成画像です。<small>© Green Hill Hotel Group</small></p>
+    </div>
+  </footer>
+
+  <button class="float-chat" type="button" data-chat data-float aria-label="チャットで問い合わせる（別ウィンドウ）"><svg class="icon"><use href="#i-chat"/></svg><span>チャット</span></button>
+
+  <dialog class="reserve" data-reserve aria-labelledby="reserve-title">
+    <div class="reserve__inner">
+      <button class="reserve__close" type="button" data-reserve-close aria-label="閉じる"><svg class="icon"><use href="#i-close"/></svg></button>
+      <p class="eyebrow">Reserve</p>
+      <h2 class="reserve__title" id="reserve-title">空室検索・予約</h2>
+      <ul class="reserve__list">
+        <li><a href="https://g-gobostation.rwiths.net/r-withs/tfi0010a.do" target="_blank" rel="noopener"><img src="assets/img/station-cafe-seating.jpg" alt=""><span><small>01 — Gobo Station</small>グリーンヒルホテル御坊駅前</span><svg class="icon"><use href="#i-ext"/></svg></a></li>
+        <li><a href="https://g-mihama.rwiths.net/r-withs/tfi0010a.do" target="_blank" rel="noopener"><img src="assets/img/mihama-room.jpg" alt=""><span><small>02 — Mihama</small>グリーンヒルホテル美浜</span><svg class="icon"><use href="#i-ext"/></svg></a></li>
+        <li><a href="https://greenhill-gobo.rwiths.net/r-withs/tfi0010a.do" target="_blank" rel="noopener"><img src="assets/img/annex-room.jpg" alt=""><span><small>03 — Annex</small>グリーンヒルホテルアネックス</span><svg class="icon"><use href="#i-ext"/></svg></a></li>
+        <li><a href="https://guesthousemihama.rwiths.net/r-withs/tfs0010a.do" target="_blank" rel="noopener"><img src="assets/img/gardens-group-living.jpg" alt=""><span><small>04 — Gardens Mihama</small>ゲストハウスガーデンズ美浜</span><svg class="icon"><use href="#i-ext"/></svg></a></li>
+      </ul>
+      <p class="reserve__tel">お電話でも承ります</p>
+      <dl class="tels tels--light">
+        <div><dt>御坊駅前</dt><dd><a href="tel:0738220567">0738-22-0567</a></dd></div>
+        <div><dt>美浜</dt><dd><a href="tel:0738235001">0738-23-5001</a></dd></div>
+        <div><dt>アネックス</dt><dd><a href="tel:0738249077">0738-24-9077</a></dd></div>
+        <div><dt>ガーデンズ美浜</dt><dd><a href="tel:0738235001">0738-23-5001</a></dd></div>
+      </dl>
+    </div>
+  </dialog>
+</body>
+</html>
