@@ -987,7 +987,7 @@ main { position: relative; }
   .htabs { margin-top: 32px; }
   .htab { grid-template-columns: 1fr; padding: 14px; }
   .htab__en { font-size: 11px; }
-  .htab__ja { font-size: 13px; }
+  .htab__ja { font-size: 13px; word-break: keep-all; }
   .htab__arrow { display: none; }
   .hpanel { padding: 32px var(--pad) 44px; }
   .hp { grid-template-columns: 1fr; gap: 28px; }
