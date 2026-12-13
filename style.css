@@ -811,8 +811,8 @@ main { position: relative; }
   .header__menu i:first-child { top: 17px; }
   .header__menu i:last-child { top: 25px; }
   .header.is-open .header__menu i { top: 21px; }
-  .header.is-open .header__menu i:first-child { transform: rotate(30deg); }
-  .header.is-open .header__menu i:last-child { transform: rotate(-30deg); }
+  .header.is-open .header__menu i:first-child { transform: rotate(45deg); }
+  .header.is-open .header__menu i:last-child { transform: rotate(-45deg); }
 
   /* full-screen menu */
   .header__nav {
@@ -853,12 +853,11 @@ main { position: relative; }
   .tp:not(.tp--sp) { display: none; }
   .hotels__head { position: relative; }
   .tp--sp { display: block; }
-  .tp--dot::after { content: ""; position: absolute; left: -3.5px; top: -3.5px; width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
 
   /* hero: no shrink into About on small screens */
   .hero, .is-anim .hero, .hero__stage { height: 100vh; height: 100svh; min-height: 560px; }
   .hero__fg { display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--pad) 5vh; }
-  .hero__title { position: static; margin-bottom: 32px; font-size: 10vw; }
+  .hero__title { position: static; margin-bottom: 32px; font-size: 13vw; }
   .search { position: static; grid-template-columns: 2.5fr 1.5fr 1fr 1fr 1fr; height: auto; }
   .search__field { min-height: 72px; padding: 0 16px; }
   .search__field:nth-child(5) { border-right: 0; }
@@ -963,7 +962,7 @@ main { position: relative; }
 
   /* hero: title + stacked search form at the bottom */
   .hero__fg { padding-bottom: 20px; }
-  .hero__title { margin-bottom: 24px; font-size: 13vw; }
+  .hero__title { margin-bottom: 24px; font-size: 15vw; }
   .hero__title .catch__row--2 { padding-left: 10vw; }
   .search { grid-template-columns: 1fr 1fr; }
   .search__field { min-height: 0; padding: 9px 14px; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
