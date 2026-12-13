@@ -222,13 +222,39 @@
     a.addEventListener('click', () => selectHotel(Number(a.dataset.hotel)));
   });
 
+  // Hotel photo gallery: caption (what the photo shows), counter, prev / next arrows, thumbnails, swipe.
   document.querySelectorAll('[data-gallery]').forEach((g) => {
-    const imgs = [...g.querySelectorAll('.hp__stage img')];
+    const stage = g.querySelector('.hp__stage');
+    const imgs = [...stage.querySelectorAll(':scope > img')];
     const btns = [...g.querySelectorAll('.hp__thumbs button')];
-    btns.forEach((b, i) => b.addEventListener('click', () => {
-      imgs.forEach((im, n) => im.classList.toggle('is-on', n === i));
-      btns.forEach((bb, n) => bb.classList.toggle('is-on', n === i));
-    }));
+    const cap = g.querySelector('.hp__cap');
+    const capEn = cap.querySelector('.hp__capEn');
+    const capJa = cap.querySelector('.hp__capJa');
+    const count = g.querySelector('.hp__count');
+    const pad = (n) => String(n).padStart(2, '0');
+    let cur = 0;
+    const show = (i) => {
+      cur = (i + imgs.length) % imgs.length;
+      imgs.forEach((im, n) => im.classList.toggle('is-on', n === cur));
+      btns.forEach((b, n) => b.classList.toggle('is-on', n === cur));
+      capEn.textContent = imgs[cur].dataset.en || '';
+      capJa.textContent = imgs[cur].dataset.ja || '';
+      count.innerHTML = `<b>${pad(cur + 1)}</b> / ${pad(imgs.length)}`;
+      if (!reduce) cap.animate({ opacity: [0, 1], transform: ['translateY(6px)', 'none'] }, { duration: 600, easing: 'cubic-bezier(.22, .61, .36, 1)' });
+    };
+    btns.forEach((b, i) => b.addEventListener('click', () => show(i)));
+    g.querySelector('.hp__arrow--prev').addEventListener('click', () => show(cur - 1));
+    g.querySelector('.hp__arrow:not(.hp__arrow--prev)').addEventListener('click', () => show(cur + 1));
+    let x0 = null;
+    stage.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    capEn.textContent = imgs[0].dataset.en || '';
+    capJa.textContent = imgs[0].dataset.ja || '';
   });
 
   /* ---------------- faq: animated open / close ---------------- */

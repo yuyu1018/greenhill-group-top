@@ -449,6 +449,17 @@ main { position: relative; }
 .hp__stage { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #2e463b; }
 .hp__stage img { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); transition: opacity 1s var(--ease), transform 1.6s var(--ease); }
 .hp__stage img.is-on { opacity: 1; transform: none; }
+.hp__stage::after { content: ""; position: absolute; inset: auto 0 0; z-index: 1; height: 38%; background: linear-gradient(to top, rgba(20, 28, 24, .55), rgba(20, 28, 24, 0)); pointer-events: none; }
+.hp__cap { position: absolute; z-index: 2; left: 22px; bottom: 18px; display: flex; flex-direction: column; color: #fff; line-height: 1.5; }
+.hp__capEn { font-family: var(--en); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; opacity: .8; }
+.hp__capJa { font-size: 15px; font-weight: 500; letter-spacing: .1em; }
+.hp__nav { position: absolute; z-index: 2; right: 16px; bottom: 16px; display: flex; align-items: center; gap: 8px; color: #fff; }
+.hp__count { margin-right: 8px; font-family: var(--en); font-size: 12px; letter-spacing: .12em; opacity: .8; }
+.hp__count b { font-weight: 500; opacity: 1; }
+.hp__arrow { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 50%; color: #fff; background: rgba(20, 28, 24, .2); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background-color .4s var(--ease), color .4s var(--ease); }
+.hp__arrow:hover { background: #fff; color: var(--dark); }
+.hp__arrow .icon { width: 16px; height: 16px; }
+.hp__arrow--prev .icon { transform: scaleX(-1); }
 .hp__thumbs { display: flex; gap: 10px; margin-top: 14px; }
 .hp__thumbs button { width: 72px; aspect-ratio: 3 / 2; overflow: hidden; opacity: .4; transition: opacity .4s; }
 .hp__thumbs button.is-on, .hp__thumbs button:hover { opacity: 1; }
@@ -999,6 +1010,11 @@ main { position: relative; }
   .hp__name span { font-size: 32px; }
   .hp__actions { justify-content: stretch; }
   .hp__thumbs button { width: 64px; }
+  .hp__cap { left: 14px; bottom: 12px; }
+  .hp__capJa { font-size: 14px; }
+  .hp__nav { right: 10px; bottom: 10px; gap: 6px; }
+  .hp__count { display: none; }
+  .hp__arrow { width: 36px; height: 36px; }
   .hp__lead { font-size: 18px; }
   .hp__desc > p:not(.hp__lead) { font-size: 15px; }
 
