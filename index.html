@@ -46,7 +46,7 @@
 
   <a class="skip-link" href="#main">本文へ移動</a>
 
-  <header class="header" data-header>
+  <header class="header is-light is-hero" data-header>
     <a class="header__logo" href="#top"><img src="assets/logo.png" width="1756" height="394" alt="Hotel Green Hill"></a>
     <nav class="header__nav" id="gnav" aria-label="メインメニュー">
       <a href="#about"><small>About</small>グループについて</a>
@@ -79,13 +79,14 @@
       <div class="hero__stage">
         <figure class="hero__photo" data-hero-photo>
           <div class="hero__zoom"><img src="assets/img/hero-room.jpg" alt="" fetchpriority="high"></div>
+          <div class="hero__scrim" data-hero-scrim></div>
         </figure>
 
         <div class="hero__fg" data-hero-fg>
-          <p class="catch hero__title" aria-hidden="true">
-            <span class="catch__row"><span class="ln"><span>Green Hill</span></span></span>
-            <span class="catch__row catch__row--2"><span class="ln"><span>Hotel Group</span></span></span>
-          </p>
+          <div class="hero__copy">
+            <img class="hero__logo" src="assets/logo.png" width="1756" height="394" alt="Hotel Green Hill" data-hero-item>
+            <p class="hero__lead" data-hero-item>旅にも、仕事にも。<span>御坊・美浜の4つの宿。</span></p>
+          </div>
 
           <form class="search" data-search data-hero-item aria-label="空室検索">
             <label class="search__field search__field--hotel">

@@ -59,6 +59,7 @@
     // The chat button would cover the search form, so it appears only after the FV.
     chatBtn?.classList.toggle('is-show', y > heroEl.offsetHeight - window.innerHeight * 0.5);
     header.classList.toggle('is-scrolled', y > 40);
+    header.classList.toggle('is-hero', y < window.innerHeight * 0.35);
     header.classList.toggle('is-light', y < window.innerHeight * (animate ? 0.55 : 0.9));
   };
   onScroll();
@@ -368,8 +369,7 @@
   const ease = 'expo.out';
   gsap.timeline({ delay: 0.1, onComplete: () => { buildThread(); thread.on = true; } })
     .fromTo('.hero__zoom img', { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 2.6, ease: 'power3.out' })
-    .to('.hero .ln > span', { y: 0, duration: 1.5, ease, stagger: 0.12 }, 0.5)
-    .to('[data-hero-item]', { opacity: 1, y: 0, duration: 1.2, ease, stagger: 0.1 }, 1.0);
+    .to('[data-hero-item]', { opacity: 1, y: 0, duration: 1.2, ease, stagger: 0.15 }, 0.6);
 
   /* ---------------- PC only: hero photo shrinks into the About frame, parallax ---------------- */
   const mm = gsap.matchMedia();
@@ -386,7 +386,8 @@
     scrollTrigger: { trigger: '[data-hero]', start: 'top top', end: 'bottom bottom', scrub: true, invalidateOnRefresh: true },
   })
     .fromTo('[data-hero-photo]', { clipPath: 'inset(0px 0px 0px 0px)' }, { clipPath: frameInset, ease: 'power2.inOut', duration: 1 }, 0)
-    .to('[data-hero-fg]', { autoAlpha: 0, y: -50, ease: 'power1.in', duration: 0.35 }, 0);
+    .to('[data-hero-fg]', { autoAlpha: 0, y: -50, ease: 'power1.in', duration: 0.35 }, 0)
+    .to('[data-hero-scrim]', { autoAlpha: 0, ease: 'power1.in', duration: 0.35 }, 0);
 
   gsap.utils.toArray('[data-speed]').forEach((el) => {
     const amt = parseFloat(el.dataset.speed) || 0;
